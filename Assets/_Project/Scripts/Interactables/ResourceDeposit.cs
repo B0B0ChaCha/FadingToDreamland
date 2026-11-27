@@ -82,6 +82,7 @@ public class ResourceDeposit : MonoBehaviour, IInteractable
             {
                 inventoryManager.RemoveResource(resource);
 
+                MetricsManager.Instance?.RecordResourceDeposited();
                 depositedCount++;
             }
         }

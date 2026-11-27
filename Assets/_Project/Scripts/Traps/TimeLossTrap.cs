@@ -12,6 +12,7 @@ public class TimeLossTrap : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private TimerManager timerManager;
+    [SerializeField] private EquipmentManager equipmentManager;
 
     private bool hasTriggered;
 
@@ -31,11 +32,37 @@ public class TimeLossTrap : MonoBehaviour
 
         hasTriggered = true;
 
-        timerManager.ReduceTime(timeLoss);
+        bool isProtected =
+            equipmentManager != null &&
+            equipmentManager.TryProtectFromTrap();
 
-        Debug.Log(
-            $"Shadow Trap triggered! Lost {timeLoss} seconds."
+        float actualTimeLost = isProtected
+            ? 0f
+            : Mathf.Min(
+                timeLoss,
+                timerManager.RemainingTime
+            );
+
+        // Record the trap before applying its penalty.
+        MetricsManager.Instance?.RecordTimeLossTrap(
+            isProtected,
+            actualTimeLost
         );
+
+        if (isProtected)
+        {
+            Debug.Log(
+                "Shadow Trap blocked by Protective Charm."
+            );
+        }
+        else
+        {
+            timerManager.ReduceTime(timeLoss);
+
+            Debug.Log(
+                $"Shadow Trap: Lost {actualTimeLost} seconds."
+            );
+        }
 
         if (triggerOnce)
         {

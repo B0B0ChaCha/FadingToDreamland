@@ -39,6 +39,15 @@ public class ResourcePickup : MonoBehaviour, IInteractable
         bool collected =
             inventoryManager.AddResource(resourceData);
 
+        if (collected)
+        {
+            MetricsManager.Instance?.RecordResourceCollected(
+                resourceData.resourceType
+            );
+
+            Destroy(gameObject);
+        }
+
         if (!collected)
             return;
 

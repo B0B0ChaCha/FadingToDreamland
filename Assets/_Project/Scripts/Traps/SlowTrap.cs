@@ -15,6 +15,7 @@ public class SlowTrap : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private GameManager gameManager;
+    [SerializeField] private EquipmentManager equipmentManager;
 
     private bool hasTriggered;
 
@@ -40,14 +41,31 @@ public class SlowTrap : MonoBehaviour
 
         hasTriggered = true;
 
-        playerController.ApplySlowEffect(
-            speedMultiplier,
-            slowDuration
+        bool isProtected =
+            equipmentManager != null &&
+            equipmentManager.TryProtectFromTrap();
+
+        MetricsManager.Instance?.RecordSlowTrap(
+            isProtected
         );
 
-        Debug.Log(
-            $"Slowing Field triggered for {slowDuration} seconds."
-        );
+        if (isProtected)
+        {
+            Debug.Log(
+                "Slowing Field blocked by Protective Charm."
+            );
+        }
+        else
+        {
+            playerController.ApplySlowEffect(
+                speedMultiplier,
+                slowDuration
+            );
+
+            Debug.Log(
+                $"Player slowed for {slowDuration} seconds."
+            );
+        }
 
         if (triggerOnce)
         {

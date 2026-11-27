@@ -9,7 +9,7 @@ public class InventoryManager : MonoBehaviour
     [SerializeField, Min(1)]
     private int baseCapacity = 5;
 
-    private int bonusCapacity;
+    private int bonusCapacity = 0;
 
     private readonly List<ResourceData> resources =
         new List<ResourceData>();
@@ -18,7 +18,7 @@ public class InventoryManager : MonoBehaviour
 
     public int CurrentCount => resources.Count;
 
-    public int RemainingSlots => Capacity - CurrentCount;
+    public int RemainingSlots => Mathf.Max(0, Capacity - CurrentCount);
 
     public bool IsFull => CurrentCount >= Capacity;
 
@@ -28,7 +28,7 @@ public class InventoryManager : MonoBehaviour
 
     public bool CanAddResource()
     {
-        return !IsFull;
+        return CurrentCount < Capacity;
     }
 
     public bool AddResource(ResourceData resource)

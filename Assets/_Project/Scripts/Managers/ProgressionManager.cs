@@ -11,7 +11,7 @@ public class ProgressionManager : MonoBehaviour
     }
 
     private const string SAVE_KEY =
-        "FadingTomorrow_Progression";
+        "FadingToDreamland_Progression";
 
     public PlayerProgressionData Data
     {
@@ -71,6 +71,7 @@ public class ProgressionManager : MonoBehaviour
         if (Data == null)
         {
             Data = new PlayerProgressionData();
+            Data.ownedEquipment ??= new System.Collections.Generic.List<string>();
         }
 
         if (!Data.hasReceivedFinancialAssistance)
@@ -141,6 +142,47 @@ public class ProgressionManager : MonoBehaviour
 
         Debug.Log("Player progression reset.");
     }
+
+    // Comsumables
+    public int GetProtectiveCharmCount()
+    {
+        return Data.protectiveCharmCount;
+    }
+
+    public bool HasProtectiveCharm()
+    {
+        return Data.protectiveCharmCount > 0;
+    }
+
+    public void AddProtectiveCharms(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        Data.protectiveCharmCount += amount;
+
+        SaveProgression();
+    }
+
+    public bool TryConsumeProtectiveCharm()
+    {
+        if (!HasProtectiveCharm())
+            return false;
+
+        Data.protectiveCharmCount--;
+
+        Data.protectiveCharmsUsed++;
+
+        SaveProgression();
+
+        Debug.Log(
+            "Protective Charm consumed. Remaining: " +
+            Data.protectiveCharmCount
+        );
+
+        return true;
+    }
+
 
     private void OnDestroy()
     {
