@@ -295,8 +295,11 @@ public class MetricsManager : MonoBehaviour
             Debug.Log("[Metrics] Session completed:\n" + json);
         }
 
+        // Save the original local JSON backup.
         SaveSessionLocally();
-
+        // Queue and upload session to the REST API.
+        APIManager.Instance?.UploadSession(CurrentSession);
+        // Notify other systems that the session is complete.
         OnSessionCompleted?.Invoke(CurrentSession);
     }
 

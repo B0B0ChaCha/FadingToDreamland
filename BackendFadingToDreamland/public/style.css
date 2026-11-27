@@ -1,0 +1,465 @@
+
+/* ==========================
+   THEME
+   ========================== */
+
+:root {
+    --background: #101019;
+    --surface: #1b1b28;
+    --surface-hover: #222232;
+    --border: #323044;
+
+    --primary: #ad92eb;
+    --primary-dark: #8065c4;
+
+    --text: #f1edf8;
+    --text-secondary: #aaa6b9;
+
+    --success: #75c5a1;
+    --danger: #d97892;
+    --warning: #e5c47c;
+}
+
+/* ==========================
+   BASE STYLES
+   ========================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #211a36 0%,
+            var(--background) 55%
+        );
+
+    min-height: 100vh;
+}
+
+button {
+    font: inherit;
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 36px 32px;
+}
+
+/* ==========================
+   HEADER
+   ========================== */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 24px;
+
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--primary);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    margin: 0 0 10px;
+}
+
+h1 {
+    margin: 0;
+
+    font-size: clamp(28px, 4vw, 42px);
+
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+
+    margin: 8px 0 0;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: var(--warning);
+}
+
+.status-dot.online {
+    background: var(--success);
+
+    box-shadow:
+        0 0 8px rgba(117, 197, 161, 0.5);
+}
+
+.status-dot.offline {
+    background: var(--danger);
+}
+
+#refreshButton {
+    padding: 10px 18px;
+
+    color: var(--text);
+
+    background: #302641;
+
+    border: 1px solid #55436e;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: background 0.2s;
+}
+
+#refreshButton:hover {
+    background: #45365e;
+}
+
+#refreshButton:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.last-updated {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    margin: 14px 0 0;
+    text-align: right;
+}
+
+.error-message {
+    background: rgba(217, 120, 146, 0.1);
+
+    color: #efadc0;
+
+    border: 1px solid var(--danger);
+
+    padding: 14px 18px;
+    border-radius: 8px;
+
+    margin-top: 18px;
+}
+
+/* ==========================
+   SECTIONS
+   ========================== */
+
+.dashboard-section {
+    margin-top: 38px;
+}
+
+.section-header {
+    margin-bottom: 18px;
+}
+
+.section-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+
+    margin: 0;
+}
+
+.section-header p {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    margin: 6px 0 0;
+}
+
+.section-note {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+/* ==========================
+   KPI CARDS
+   ========================== */
+
+.kpi-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-bottom: 18px;
+}
+
+.compact-grid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.kpi-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 22px;
+
+    min-width: 0;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.kpi-card:hover {
+    background: var(--surface-hover);
+    border-color: #514168;
+}
+
+.kpi-card p {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    margin: 0 0 12px;
+}
+
+.kpi-card h3 {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 650;
+
+    color: var(--primary);
+
+    font-variant-numeric: tabular-nums;
+
+    margin: 0 0 8px;
+}
+
+.kpi-card span {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+}
+
+.financial-card h3 {
+    color: var(--warning);
+}
+
+/* ==========================
+   CHARTS
+   ========================== */
+
+.chart-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 18px;
+}
+
+.chart-card {
+    padding: 22px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    min-width: 0;
+}
+
+.chart-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+
+    margin: 0 0 22px;
+}
+
+.chart-container {
+    position: relative;
+
+    width: 100%;
+    height: 280px;
+}
+
+/* ==========================
+   PROGRESSION TABLE
+   ========================== */
+
+.table-card {
+    padding: 22px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.table-card h3 {
+    font-size: 15px;
+
+    margin: 0 0 18px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+
+    width: 100%;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+th {
+    text-align: left;
+
+    color: var(--text-secondary);
+
+    font-weight: 500;
+
+    background: #232333;
+}
+
+th,
+td {
+    padding: 14px 16px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    font-variant-numeric: tabular-nums;
+}
+
+tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+/* ==========================
+   FOOTER
+   ========================== */
+
+footer {
+    color: var(--text-secondary);
+
+    text-align: center;
+    font-size: 12px;
+
+    margin-top: 42px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--border);
+
+    line-height: 1.6;
+}
+
+/* ==========================
+   RESPONSIVE LAYOUT
+   ========================== */
+
+@media (max-width: 900px) {
+
+    .dashboard {
+        padding: 24px 20px;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .kpi-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .last-updated {
+        text-align: left;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .dashboard {
+        padding: 18px 12px;
+    }
+
+    .kpi-grid {
+        gap: 10px;
+    }
+
+    .kpi-card {
+        padding: 16px;
+    }
+
+    .chart-card {
+        padding: 16px;
+    }
+
+    .chart-container {
+        height: 240px;
+    }
+
+    .header-controls {
+        flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+        font-size: 20px;
+    }
+
+}

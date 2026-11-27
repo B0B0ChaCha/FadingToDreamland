@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1232255460208766356}
   - component: {fileID: 6222676722462408552}
   - component: {fileID: 6160599146666144958}
+  - component: {fileID: 149754059055893311}
   m_Layer: 0
   m_Name: PersistentManagers
   m_TagString: Untagged
@@ -57,3 +58,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5aa07f4b654adc45b1088429c69232e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyManager
+--- !u!114 &149754059055893311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6665073420860462854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53d5383e3c5e4024aaf050c01ea4b64c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::APIManager
+  baseURL: https://fading-to-dreamland.vercel.app
+  requestTimeout: 15
+  retryInterval: 30
+  showDebugLogs: 1

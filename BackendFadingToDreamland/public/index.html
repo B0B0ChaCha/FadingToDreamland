@@ -3,34 +3,587 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Fading To Dreamland</title>
+    <title>Fading To Dreamland | Analytics</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+    <script defer src="dashboard.js"></script>
 </head>
 
 <body>
-    <h1>Fading To Dreamland</h1>
 
-    <h2>Gameplay Analytics Backend</h2>
+    <div class="dashboard">
 
-    <p>REST API for gameplay analytics
-       and financial behaviour tracking.</p>
+        <!-- HEADER -->
+        <header class="dashboard-header">
 
-    <h3>API Endpoints</h3>
+            <div>
+                <p class="eyebrow">GAMEPLAY ANALYTICS</p>
 
-    <ul>
-        <li>
-            <a href="/api/health">
-                Check Database Connection
-            </a>
-        </li>
+                <h1>Fading To Dreamland</h1>
 
-        <li>
-            <a href="/api/metrics">
-                View Gameplay Analytics
-            </a>
-        </li>
-    </ul>
+                <p class="subtitle">
+                    Financial Literacy & Player Behaviour
+                </p>
+            </div>
+
+            <div class="header-controls">
+
+                <div class="connection-status">
+                    <span id="statusDot"
+                          class="status-dot"></span>
+
+                    <span id="connectionStatus">
+                        Connecting...
+                    </span>
+                </div>
+
+                <button id="refreshButton">
+                    Refresh Data
+                </button>
+
+            </div>
+
+        </header>
+
+        <p id="lastUpdated" class="last-updated">
+            Last updated: --
+        </p>
+
+        <div id="errorMessage"
+             class="error-message"
+             role="alert"
+             hidden>
+        </div>
+
+        <!-- OVERVIEW -->
+        <section class="dashboard-section">
+
+            <div class="section-header">
+                <h2>Overview</h2>
+                <p>Overall gameplay performance</p>
+            </div>
+
+            <div class="kpi-grid">
+
+                <article class="kpi-card">
+                    <p>Total Sessions</p>
+                    <h3 id="totalSessions">--</h3>
+                    <span>Completed attempts</span>
+                </article>
+
+                <article class="kpi-card">
+                    <p>Unique Player Profiles</p>
+                    <h3 id="uniquePlayers">--</h3>
+                    <span>Anonymous profiles</span>
+                </article>
+
+                <article class="kpi-card">
+                    <p>Successful Escapes</p>
+                    <h3 id="successfulRuns">--</h3>
+                    <span>Completed maze</span>
+                </article>
+
+                <article class="kpi-card">
+                    <p>Failed Attempts</p>
+                    <h3 id="failedRuns">--</h3>
+                    <span>Unsuccessful maze runs</span>
+                </article>
+
+                <article class="kpi-card">
+                    <p>Escape Rate</p>
+                    <h3 id="escapeRate">--</h3>
+                    <span>Successful attempts</span>
+                </article>
+
+                <article class="kpi-card">
+                    <p>Average Duration</p>
+                    <h3 id="averageDuration">--</h3>
+                    <span>Seconds per attempt</span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- GAMEPLAY PERFORMANCE -->
+        <section class="dashboard-section">
+
+            <div class="section-header">
+                <h2>Gameplay Performance</h2>
+
+                <p>
+                    Player outcomes and objective completion
+                </p>
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+
+                    <h3>Gameplay Outcomes</h3>
+
+                    <div class="chart-container">
+                        <canvas id="outcomeChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="chart-card">
+
+                    <h3>Average Session Duration</h3>
+
+                    <div class="chart-container">
+                        <canvas id="durationChart"></canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="kpi-grid compact-grid">
+
+                <article class="kpi-card">
+                    <p>Average Portal Completion</p>
+
+                    <h3 id="portalCompletion">--</h3>
+                </article>
+
+                <article class="kpi-card">
+                    <p>Average Time Remaining</p>
+
+                    <h3 id="averageTimeRemaining">--</h3>
+                </article>
+
+                <article class="kpi-card">
+                    <p>Average Runs Per Profile</p>
+
+                    <h3 id="averageRunsPerPlayer">--</h3>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- RESOURCE MANAGEMENT -->
+        <section class="dashboard-section">
+
+            <div class="section-header">
+                <h2>Resource Management</h2>
+
+                <p>
+                    Collection, allocation and objective planning
+                </p>
+            </div>
+
+            <div class="kpi-grid compact-grid">
+
+                <article class="kpi-card">
+                    <p>Resources Collected</p>
+
+                    <h3 id="resourcesCollected">--</h3>
+                </article>
+
+                <article class="kpi-card">
+                    <p>Resources Deposited</p>
+
+                    <h3 id="resourcesDeposited">--</h3>
+                </article>
+
+                <article class="kpi-card">
+                    <p>Resource Deposit Rate</p>
+
+                    <h3 id="depositRate">--</h3>
+                </article>
+
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+
+                    <h3>Resource Distribution</h3>
+
+                    <div class="chart-container">
+                        <canvas id="resourceChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="chart-card">
+
+                    <h3>Resource Allocation</h3>
+
+                    <div class="chart-container">
+                        <canvas id="depositChart"></canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- FINANCIAL BEHAVIOUR -->
+        <section class="dashboard-section">
+
+            <div class="section-header">
+
+                <h2>Financial Behaviour</h2>
+
+                <p>
+                    In-game income, expenditure and savings
+                </p>
+
+            </div>
+
+            <div class="kpi-grid compact-grid">
+
+                <article class="kpi-card financial-card">
+
+                    <p>Total Currency Earned</p>
+
+                    <h3 id="currencyEarned">--</h3>
+
+                    <span>Dream Coins</span>
+
+                </article>
+
+                <article class="kpi-card financial-card">
+
+                    <p>Total Currency Spent</p>
+
+                    <h3 id="currencySpent">--</h3>
+
+                    <span>Dream Coins</span>
+
+                </article>
+
+                <article class="kpi-card financial-card">
+
+                    <p>Average Ending Balance</p>
+
+                    <h3 id="averageEndingBalance">--</h3>
+
+                    <span>Latest balance per profile</span>
+
+                </article>
+
+                <article class="kpi-card financial-card">
+
+                    <p>Total Latest Savings</p>
+
+                    <h3 id="totalSavings">--</h3>
+
+                    <span>Dream Coins</span>
+
+                </article>
+
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+
+                    <h3>Income vs Expenditure</h3>
+
+                    <div class="chart-container">
+                        <canvas id="financialChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="chart-card">
+
+                    <h3>Average Savings by Run</h3>
+
+                    <div class="chart-container">
+                        <canvas id="savingsChart"></canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- RISK MANAGEMENT -->
+        <section class="dashboard-section">
+
+            <div class="section-header">
+
+                <h2>Risk Management</h2>
+
+                <p>
+                    Emergency preparation and unforeseen obstacles
+                </p>
+
+            </div>
+
+            <div class="kpi-grid compact-grid">
+
+                <article class="kpi-card">
+
+                    <p>Traps Encountered</p>
+
+                    <h3 id="trapsEncountered">--</h3>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <p>Traps Prevented</p>
+
+                    <h3 id="trapsPrevented">--</h3>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <p>Trap Prevention Rate</p>
+
+                    <h3 id="preventionRate">--</h3>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <p>Total Time Lost</p>
+
+                    <h3 id="totalTimeLost">--</h3>
+
+                </article>
+
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+
+                    <h3>Trap Prevention</h3>
+
+                    <div class="chart-container">
+                        <canvas id="trapChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="chart-card">
+
+                    <h3>Trap Types Encountered</h3>
+
+                    <div class="chart-container">
+                        <canvas id="trapTypeChart"></canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="kpi-grid compact-grid">
+
+                <article class="kpi-card">
+
+                    <p>Protective Charms Purchased</p>
+
+                    <h3 id="charmsPurchased">--</h3>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <p>Protective Charms Used</p>
+
+                    <h3 id="charmsUsed">--</h3>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <p>Protective Charms Remaining</p>
+
+                    <h3 id="charmsRemaining">--</h3>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- EQUIPMENT -->
+        <section class="dashboard-section">
+
+            <div class="section-header">
+
+                <h2>Equipment & Preparation</h2>
+
+                <p>
+                    Equipment ownership and gameplay outcomes
+                </p>
+
+            </div>
+
+            <div class="kpi-grid compact-grid">
+
+                <article class="kpi-card">
+
+                    <p>Lantern Owners</p>
+
+                    <h3 id="lanternOwners">--</h3>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <p>Backpack Owners</p>
+
+                    <h3 id="backpackOwners">--</h3>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <p>Average Inventory Capacity</p>
+
+                    <h3 id="inventoryCapacity">--</h3>
+
+                </article>
+
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+
+                    <h3>Equipment Ownership</h3>
+
+                    <div class="chart-container">
+                        <canvas id="ownershipChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="chart-card">
+
+                    <h3>Escape Rate by Equipment</h3>
+
+                    <div class="chart-container">
+                        <canvas id="equipmentChart"></canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p class="section-note">
+                Equipment categories may overlap.
+                Differences in escape rates do not establish
+                that equipment caused better performance.
+            </p>
+
+        </section>
+
+        <!-- PLAYER PROGRESSION -->
+        <section class="dashboard-section">
+
+            <div class="section-header">
+
+                <h2>Player Progression</h2>
+
+                <p>
+                    Performance across recorded gameplay attempts
+                </p>
+
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+
+                    <h3>Escape Rate by Run Number</h3>
+
+                    <div class="chart-container">
+                        <canvas id="progressionChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="chart-card">
+
+                    <h3>Portal Completion by Run</h3>
+
+                    <div class="chart-container">
+                        <canvas id="completionChart"></canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <article class="table-card">
+
+                <h3>Gameplay Progression Summary</h3>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Run</th>
+                                <th>Sessions</th>
+                                <th>Escapes</th>
+                                <th>Escape Rate</th>
+                                <th>Avg. Duration</th>
+                                <th>Avg. Completion</th>
+                                <th>Avg. Balance</th>
+                                <th>Avg. Spending</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="progressionTable">
+                            <tr>
+                                <td colspan="8">
+                                    Loading data...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+
+            <p>Fading To Dreamland | Technical Demonstration</p>
+
+            <p id="dataScope">
+                Data scope: --
+            </p>
+
+            <p>
+                Unity · REST API · Vercel · Firebase Firestore
+            </p>
+
+            <p>
+                Metrics describe in-game behaviour, not verified
+                real-world financial literacy outcomes.
+            </p>
+
+        </footer>
+
+    </div>
+
 </body>
 </html>

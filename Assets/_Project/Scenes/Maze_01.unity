@@ -6201,6 +6201,7 @@ MonoBehaviour:
   rewardManager: {fileID: 531371374}
   inventoryManager: {fileID: 1100112668}
   printSessionJSON: 1
+  filePathToSaveJSON: D:\GithubRepo\SecondarySchoolFinance\Logs
 --- !u!1 &1240750414
 GameObject:
   m_ObjectHideFlags: 0
@@ -10724,6 +10725,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 149754059055893311, guid: fb4512dcc7b77fc4bb3420ebc562b4dc, type: 3}
+      propertyPath: retryInterval
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1232255460208766356, guid: fb4512dcc7b77fc4bb3420ebc562b4dc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
