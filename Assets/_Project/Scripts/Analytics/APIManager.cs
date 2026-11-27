@@ -86,18 +86,39 @@ public class APIManager : MonoBehaviour
         StartCoroutine(RetryPendingUploads());
     }
 
+
     private void LoadAPIKey()
     {
-        string keyPath = Path.Combine(
+        string persistentKeyPath = Path.Combine(
             Application.persistentDataPath,
             "session-api-key.txt"
         );
 
+        string streamingKeyPath = Path.Combine(
+            Application.streamingAssetsPath,
+            "session-api-key.txt"
+        );
+
+        apiKey = null;
+        isConfigured = false;
+
         try
         {
-            if (File.Exists(keyPath))
+            // Check for a locally configured API key.
+            if (File.Exists(persistentKeyPath))
             {
-                apiKey = File.ReadAllText(keyPath).Trim();
+                apiKey = File.ReadAllText(
+                    persistentKeyPath
+                ).Trim();
+            }
+
+            // Otherwise, use the key included in the build.
+            if (string.IsNullOrWhiteSpace(apiKey) &&
+                File.Exists(streamingKeyPath))
+            {
+                apiKey = File.ReadAllText(
+                    streamingKeyPath
+                ).Trim();
             }
 
             isConfigured =
@@ -106,9 +127,7 @@ public class APIManager : MonoBehaviour
             if (!isConfigured)
             {
                 Debug.LogWarning(
-                    "[API] API key is missing. " +
-                    "Create the following file:\n" +
-                    keyPath
+                    "[API] API key is missing."
                 );
 
                 return;
@@ -125,6 +144,7 @@ public class APIManager : MonoBehaviour
             );
         }
     }
+
 
     // Called when a gameplay session ends.
     public void UploadSession(SessionData session)
