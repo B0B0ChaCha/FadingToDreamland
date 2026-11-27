@@ -136,3 +136,7 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Game API configuration
+/Assets/StreamingAssets/session-api-key.txt
+/Assets/StreamingAssets/session-api-key.txt.meta
