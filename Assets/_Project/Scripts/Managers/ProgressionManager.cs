@@ -84,6 +84,9 @@ public class ProgressionManager : MonoBehaviour
 
     private void GrantStartingAssistance()
     {
+        if (Data.hasReceivedFinancialAssistance)
+            return;
+
         Data.currency += 5;
 
         Data.hasReceivedFinancialAssistance = true;
