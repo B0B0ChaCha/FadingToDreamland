@@ -8,7 +8,7 @@ const stringFields = [
 
 const booleanFields = [
     "hasWon",
-    "hasLantern",
+    "hasTorchlight",
     "hasBackpack"
 ];
 

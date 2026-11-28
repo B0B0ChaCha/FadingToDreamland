@@ -161,8 +161,8 @@ export default async function handler(req, res) {
         // EQUIPMENT GROUPS
         // ==========================
 
-        const lanternSessions = sessions.filter(
-            session => session.hasLantern
+        const torchlightSessions = sessions.filter(
+            session => session.hasTorchlight
         );
 
         const backpackSessions = sessions.filter(
@@ -176,7 +176,7 @@ export default async function handler(req, res) {
 
         const noEquipmentSessions = sessions.filter(
             session =>
-                !session.hasLantern &&
+                !session.hasTorchlight &&
                 !session.hasBackpack &&
                 session.startingProtectiveCharms === 0
         );
@@ -415,8 +415,8 @@ export default async function handler(req, res) {
 
             equipment: {
 
-                lantern: equipmentStats(
-                    lanternSessions
+                torchlight: equipmentStats(
+                    torchlightSessions
                 ),
 
                 backpack: equipmentStats(
@@ -434,8 +434,8 @@ export default async function handler(req, res) {
 
             playerOwnership: {
 
-                lantern: latestSessions.filter(
-                    session => session.hasLantern
+                torchlight: latestSessions.filter(
+                    session => session.hasTorchlight
                 ).length,
 
                 backpack: latestSessions.filter(

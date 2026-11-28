@@ -673,8 +673,8 @@ function updateEquipment(metrics) {
     const equipment = metrics.equipment;
 
     setText(
-        "lanternOwners",
-        formatNumber(ownership.lantern)
+        "torchlightOwners",
+        formatNumber(ownership.torchlight)
     );
 
     setText(
@@ -702,13 +702,13 @@ function updateEquipment(metrics) {
 
         "bar",
 
-        ["Lantern", "Backpack"],
+        ["Torchlight", "Backpack"],
 
         [{
             label: "Player Profiles",
 
             data: [
-                ownership.lantern,
+                ownership.torchlight,
                 ownership.backpack
             ],
 
@@ -725,7 +725,7 @@ function updateEquipment(metrics) {
 
     const groups = [
 
-        equipment.lantern,
+        equipment.torchlight,
 
         equipment.backpack,
 
@@ -737,7 +737,7 @@ function updateEquipment(metrics) {
 
     const labels = [
 
-        "Lantern",
+        "Torchlight",
 
         "Backpack",
 
