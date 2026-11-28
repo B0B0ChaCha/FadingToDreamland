@@ -797,7 +797,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14f345d680e4d414a952a041da10db99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentManager
-  torchlightData: {fileID: 0}
+  torchlightData: {fileID: 11400000, guid: 753ae9edf06c4f54a9e6f90af09da7a1, type: 2}
   backpackData: {fileID: 11400000, guid: bb94aa77153cb4c43bd7d95664020f12, type: 2}
   inventoryManager: {fileID: 1100112668}
   torchlightLight: {fileID: 1634141247}
