@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class PortalVFX : MonoBehaviour
@@ -30,8 +31,16 @@ public class PortalVFX : MonoBehaviour
             portalVisuals == null)
             return;
 
+        bool wasActivated = isActivated;
+
         isActivated = portalManager.IsPortalComplete;
 
         portalVisuals.SetActive(isActivated);
+
+        // Play sound when the portal becomes activated.
+        if (isActivated && !wasActivated)
+        {
+            MazeAudioManager.Instance?.PlayPortalSound();
+        }
     }
 }

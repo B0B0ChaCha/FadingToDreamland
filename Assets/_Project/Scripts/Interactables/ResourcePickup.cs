@@ -44,6 +44,7 @@ public class ResourcePickup : MonoBehaviour, IInteractable
             MetricsManager.Instance?.RecordResourceCollected(
                 resourceData.resourceType
             );
+            MazeAudioManager.Instance?.PlayInteractSound();
 
             Destroy(gameObject);
         }

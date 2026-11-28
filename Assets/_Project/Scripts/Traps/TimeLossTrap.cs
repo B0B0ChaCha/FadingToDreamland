@@ -31,6 +31,7 @@ public class TimeLossTrap : MonoBehaviour
             return;
 
         hasTriggered = true;
+        MazeAudioManager.Instance?.PlayTrapSound();
 
         bool isProtected =
             equipmentManager != null &&

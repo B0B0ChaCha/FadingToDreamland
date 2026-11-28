@@ -86,7 +86,7 @@ public class ResourceDeposit : MonoBehaviour, IInteractable
                 depositedCount++;
             }
         }
-
+        MazeAudioManager.Instance?.PlayDepositSound();
         if (depositedCount > 0)
         {
             Debug.Log(

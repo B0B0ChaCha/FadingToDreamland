@@ -3,6 +3,10 @@ using UnityEngine;
 
 public class ShopManager : MonoBehaviour
 {
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource purchaseAudio;
+
     public bool OwnsEquipment(EquipmentData equipment)
     {
         if (equipment == null ||
@@ -93,7 +97,18 @@ public class ShopManager : MonoBehaviour
             $"Purchased {equipment.equipmentName} " +
             $"for {equipment.price} coins."
         );
-
+        PlayPurchaseSound();
         return true;
+    }
+
+    private void PlayPurchaseSound()
+    {
+        if (purchaseAudio != null &&
+            purchaseAudio.clip != null)
+        {
+            purchaseAudio.PlayOneShot(
+                purchaseAudio.clip
+            );
+        }
     }
 }
