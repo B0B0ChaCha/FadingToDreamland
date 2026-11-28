@@ -4,14 +4,14 @@ using UnityEngine;
 public class EquipmentManager : MonoBehaviour
 {
     [Header("Equipment Data")]
-    [SerializeField] private EquipmentData lanternData;
+    [SerializeField] private EquipmentData torchlightData;
 
     [SerializeField] private EquipmentData backpackData;
 
     [Header("Player References")]
     [SerializeField] private InventoryManager inventoryManager;
 
-    [SerializeField] private Light lanternLight;
+    [SerializeField] private Light torchlightLight;
 
     private bool equipmentApplied;
 
@@ -36,38 +36,38 @@ public class EquipmentManager : MonoBehaviour
 
         equipmentApplied = true;
 
-        ApplyLantern();
+        ApplyTorchlight();
 
         ApplyBackpack();
     }
 
-    private void ApplyLantern()
+    private void ApplyTorchlight()
     {
-        if (lanternLight == null ||
-            lanternData == null)
+        if (torchlightData == null ||
+            torchlightData == null)
         {
             return;
         }
 
-        bool ownsLantern =
+        bool ownsTorchlight =
             ProgressionManager.Instance.OwnsEquipment(
-                lanternData.equipmentID
+                torchlightData.equipmentID
             );
 
-        lanternLight.enabled = ownsLantern;
+        torchlightLight.enabled = ownsTorchlight;
 
-        if (ownsLantern)
+        if (ownsTorchlight)
         {
-            lanternLight.intensity =
-                lanternData.lightIntensity;
+            torchlightLight.intensity =
+                torchlightData.lightIntensity;
 
-            lanternLight.range =
-                lanternData.lightRange;
+            torchlightLight.range =
+                torchlightData.lightRange;
 
-            lanternLight.spotAngle =
-                lanternData.spotAngle;
+            torchlightLight.spotAngle =
+                torchlightData.spotAngle;
 
-            Debug.Log("Lantern equipped.");
+            Debug.Log("Torchlight equipped.");
         }
     }
 

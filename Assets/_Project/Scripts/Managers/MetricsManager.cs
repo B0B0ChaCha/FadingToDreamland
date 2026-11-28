@@ -128,9 +128,9 @@ public class MetricsManager : MonoBehaviour
         CurrentSession.startingCurrency =
             data.currency;
 
-        CurrentSession.hasLantern =
+        CurrentSession.hasTorchlight =
             ProgressionManager.Instance
-                .OwnsEquipment("lantern");
+                .OwnsEquipment("torchlight");
 
         CurrentSession.hasBackpack =
             ProgressionManager.Instance

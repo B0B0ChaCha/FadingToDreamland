@@ -3,7 +3,7 @@ using UnityEngine;
 
 public enum EquipmentType
 {
-    Lantern,
+    Torchlight,
     Backpack,
     ProtectiveCharm
 }
@@ -41,7 +41,7 @@ public class EquipmentData : ScriptableObject
     [Min(0)]
     public int bonusCapacity = 3;
 
-    [Header("Lantern Settings")]
+    [Header("Torchlight Settings")]
     [Min(0f)]
     public float lightIntensity = 2f;
 

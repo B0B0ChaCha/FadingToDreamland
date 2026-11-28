@@ -62,7 +62,7 @@ public class ShopManager : MonoBehaviour
         // Grant equipment.
         switch (equipment.equipmentType)
         {
-            case EquipmentType.Lantern:
+            case EquipmentType.Torchlight:
 
                 data.ownedEquipment.Add(
                     equipment.equipmentID

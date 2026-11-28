@@ -48,7 +48,7 @@ public class SessionData
     public int protectiveCharmPurchases;
 
     // Equipment Metrics
-    public bool hasLantern;
+    public bool hasTorchlight;
     public bool hasBackpack;
 
     public int startingInventoryCapacity;

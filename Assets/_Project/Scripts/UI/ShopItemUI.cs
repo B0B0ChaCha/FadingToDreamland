@@ -10,7 +10,7 @@ public class ShopItemUI : MonoBehaviour
     [SerializeField] private ShopManager shopManager;
 
     [Header("UI References")]
-    [SerializeField] private Image equipmentIcon;
+    //[SerializeField] private Image equipmentIcon;
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text descriptionText;
     [SerializeField] private TMP_Text ownershipText;
@@ -79,12 +79,12 @@ public class ShopItemUI : MonoBehaviour
 
         descriptionText.text = equipmentData.description;
 
-        if (equipmentIcon != null)
-        {
-            equipmentIcon.sprite = equipmentData.icon;
+        //if (equipmentIcon != null)
+        //{
+        //    equipmentIcon.sprite = equipmentData.icon;
 
-            equipmentIcon.enabled = equipmentData.icon != null;
-        }
+        //    equipmentIcon.enabled = equipmentData.icon != null;
+        //}
 
         bool isPermanent =
             equipmentData.purchaseType == PurchaseType.Permanent;
