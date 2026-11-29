@@ -73,21 +73,21 @@ All third-party audio assets belong to their
 respective creators and are used subject to their
 applicable licence terms.
 
-main menu music: https://pixabay.com/sound-effects/musical-f%C3%BCr-elise-music-box-70375/
-yawn: https://pixabay.com/sound-effects/people-yawn-male-102493/
+- main menu music: https://pixabay.com/sound-effects/musical-f%C3%BCr-elise-music-box-70375/
+- yawn: https://pixabay.com/sound-effects/people-yawn-male-102493/
 
 
-Night ambience: https://pixabay.com/sound-effects/nature-night-ambience-17064/
-whispers: https://pixabay.com/sound-effects/horror-whisper-voices-1-193087/
-horror zoom: https://pixabay.com/sound-effects/horror-haunting-ambience-570461/
-Heartbeat: https://pixabay.com/sound-effects/people-heartbeat-sound-493999/
-portal: https://pixabay.com/sound-effects/film-special-effects-space-sound-109576/
-deposit: https://pixabay.com/sound-effects/film-special-effects-clink-jingle-coins-399024/
-interact: https://pixabay.com/sound-effects/film-special-effects-item-equip-6904/
-trap: https://pixabay.com/sound-effects/film-special-effects-ui-button-heavy-button-press-metallic-333826/
+- Night ambience: https://pixabay.com/sound-effects/nature-night-ambience-17064/
+- whispers: https://pixabay.com/sound-effects/horror-whisper-voices-1-193087/
+- horror zoom: https://pixabay.com/sound-effects/horror-haunting-ambience-570461/
+- Heartbeat: https://pixabay.com/sound-effects/people-heartbeat-sound-493999/
+- portal: https://pixabay.com/sound-effects/film-special-effects-space-sound-109576/
+- deposit: https://pixabay.com/sound-effects/film-special-effects-clink-jingle-coins-399024/
+- interact: https://pixabay.com/sound-effects/film-special-effects-item-equip-6904/
+- trap: https://pixabay.com/sound-effects/film-special-effects-ui-button-heavy-button-press-metallic-333826/
 
-purhcase: https://pixabay.com/sound-effects/film-special-effects-register-cha-ching-376896/
-Dreamhub music: https://pixabay.com/sound-effects/musical-%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%AD%E0%B8%9A%E0%B8%84%E0%B8%A5%E0%B8%9B%E0%B8%A7%E0%B8%94%E0%B9%82%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B9%86%E0%B9%86%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%AB%E0%B8%A5merner-pop-%E0%B9%84%E0%B8%A1%E0%B8%A1%E0%B8%A5%E0%B8%82%E0%B8%AA%E0%B8%97%E0%B8%98-117203/
+- purhcase: https://pixabay.com/sound-effects/film-special-effects-register-cha-ching-376896/
+- Dreamhub music: https://pixabay.com/sound-effects/musical-%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%AD%E0%B8%9A%E0%B8%84%E0%B8%A5%E0%B8%9B%E0%B8%A7%E0%B8%94%E0%B9%82%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B9%86%E0%B9%86%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%AB%E0%B8%A5merner-pop-%E0%B9%84%E0%B8%A1%E0%B8%A1%E0%B8%A5%E0%B8%82%E0%B8%AA%E0%B8%97%E0%B8%98-117203/
 
 ## Project Limitations
 

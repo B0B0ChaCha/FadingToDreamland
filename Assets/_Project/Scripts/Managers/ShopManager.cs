@@ -50,7 +50,7 @@ public class ShopManager : MonoBehaviour
     {
         if (!CanPurchase(equipment))
         {
-            Debug.LogWarning("Unable to purchase equipment.");
+            //Debug.LogWarning("Unable to purchase equipment.");
             return false;
         }
 
@@ -93,10 +93,10 @@ public class ShopManager : MonoBehaviour
         // Save the entire transaction together.
         progression.SaveProgression();
 
-        Debug.Log(
-            $"Purchased {equipment.equipmentName} " +
-            $"for {equipment.price} coins."
-        );
+        //Debug.Log(
+        //    $"Purchased {equipment.equipmentName} " +
+        //    $"for {equipment.price} coins."
+        //);
         PlayPurchaseSound();
         return true;
     }

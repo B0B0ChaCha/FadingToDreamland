@@ -97,10 +97,10 @@ public class EquipmentManager : MonoBehaviour
                 backpackData.equipmentID
             );
 
-        Debug.Log($"[Equipment] Backpack ID: {backpackData.equipmentID}");
-        Debug.Log($"[Equipment] Owns Backpack: {ownsBackpack}");
-        Debug.Log($"[Equipment] Bonus Capacity: {backpackData.bonusCapacity}");
-        Debug.Log($"[Equipment] Capacity Before: {inventoryManager.Capacity}");
+        //Debug.Log($"[Equipment] Backpack ID: {backpackData.equipmentID}");
+        //Debug.Log($"[Equipment] Owns Backpack: {ownsBackpack}");
+        //Debug.Log($"[Equipment] Bonus Capacity: {backpackData.bonusCapacity}");
+        //Debug.Log($"[Equipment] Capacity Before: {inventoryManager.Capacity}");
 
         if (!ownsBackpack)
             return;
@@ -127,9 +127,9 @@ public class EquipmentManager : MonoBehaviour
         int charmCount = ProgressionManager.Instance
             .GetProtectiveCharmCount();
 
-        Debug.Log(
-            $"[Equipment] Available Protective Charms: {charmCount}"
-        );
+        //Debug.Log(
+        //    $"[Equipment] Available Protective Charms: {charmCount}"
+        //);
 
         bool protectedFromTrap =
             ProgressionManager.Instance
